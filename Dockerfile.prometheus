@@ -1,0 +1,6 @@
+# Bakes prometheus.yml into the image so Docker Desktop on macOS does not need
+# a bind-mount from Desktop (which can fail with "operation not permitted").
+#
+# After editing prometheus.yml, rebuild: docker compose build prometheus --no-cache
+FROM prom/prometheus:latest
+COPY prometheus.yml /etc/prometheus/prometheus.yml
